@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para ti 💜</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Nunito:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --lilac-light:#EFE3FB;
+    --lilac:#D9C2F0;
+    --lilac-deep:#B189D9;
+    --pink-light:#FDE6EF;
+    --pink:#F7B8D2;
+    --pink-deep:#EE8FB8;
+    --plum:#5A4570;
+    --cream:#FFFBFE;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    min-height:100vh;
+    background:linear-gradient(160deg,var(--lilac-light) 0%, var(--pink-light) 55%, var(--pink) 100%);
+    font-family:'Nunito',sans-serif;
+    color:var(--plum);
+    overflow-x:hidden;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:32px 16px;
+    position:relative;
+  }
+
+  /* Floating petals/hearts background */
+  .petal{
+    position:fixed;
+    top:-10%;
+    font-size:22px;
+    opacity:0.55;
+    pointer-events:none;
+    animation:fall linear infinite;
+    filter:drop-shadow(0 2px 3px rgba(90,69,112,0.15));
+    z-index:0;
+  }
+  @keyframes fall{
+    0%{ transform:translateY(0) translateX(0) rotate(0deg); }
+    100%{ transform:translateY(115vh) translateX(var(--drift,20px)) rotate(360deg); }
+  }
+
+  .card{
+    position:relative;
+    z-index:1;
+    max-width:520px;
+    width:100%;
+    background:var(--cream);
+    border-radius:32px;
+    padding:44px 36px 38px;
+    box-shadow:0 20px 60px -15px rgba(177,137,217,0.45), 0 4px 18px rgba(238,143,184,0.25);
+    border:2px solid #ffffff;
+    text-align:center;
+  }
+
+  .eyebrow{
+    display:inline-block;
+    font-family:'Quicksand',sans-serif;
+    font-weight:600;
+    font-size:13px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--pink-deep);
+    background:var(--pink-light);
+    padding:6px 16px;
+    border-radius:999px;
+    margin-bottom:18px;
+  }
+
+  h1{
+    font-family:'Quicksand',sans-serif;
+    font-weight:700;
+    font-size:clamp(28px,6vw,36px);
+    margin:0 0 14px;
+    line-height:1.25;
+    background:linear-gradient(90deg,var(--lilac-deep),var(--pink-deep));
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+  }
+
+  p.msg{
+    font-size:16.5px;
+    line-height:1.65;
+    color:#6b5a80;
+    margin:0 0 30px;
+  }
+
+  .divider{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin:26px 0 22px;
+    color:var(--lilac-deep);
+    opacity:0.6;
+    font-size:13px;
+  }
+  .divider::before,.divider::after{
+    content:"";
+    flex:1;
+    height:1px;
+    background:linear-gradient(90deg,transparent,var(--lilac),transparent);
+  }
+
+  /* Jar of notes — signature element */
+  .jar-wrap{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:16px;
+  }
+
+  .jar-btn{
+    background:none;
+    border:none;
+    cursor:pointer;
+    padding:0;
+    transition:transform 0.25s ease;
+  }
+  .jar-btn:hover{ transform:translateY(-4px) scale(1.03); }
+  .jar-btn:active{ transform:translateY(0) scale(0.97); }
+  .jar-btn:focus-visible{ outline:3px solid var(--pink-deep); outline-offset:6px; border-radius:16px; }
+
+  .jar-hint{
+    font-family:'Quicksand',sans-serif;
+    font-weight:600;
+    font-size:14.5px;
+    color:var(--lilac-deep);
+  }
+
+  .note-stage{
+    min-height:88px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    margin-top:6px;
+  }
+
+  .note{
+    font-family:'Quicksand',sans-serif;
+    font-weight:600;
+    font-size:16px;
+    color:var(--plum);
+    background:linear-gradient(135deg,var(--pink-light),var(--lilac-light));
+    border:1.5px dashed var(--pink-deep);
+    border-radius:16px;
+    padding:16px 20px;
+    max-width:400px;
+    animation:popIn 0.45s cubic-bezier(.2,1.4,.4,1);
+  }
+  @keyframes popIn{
+    0%{ opacity:0; transform:translateY(10px) scale(0.9); }
+    100%{ opacity:1; transform:translateY(0) scale(1); }
+  }
+
+  .placeholder{
+    font-size:14px;
+    color:#a897bc;
+    font-style:italic;
+  }
+
+  .counter{
+    font-size:13px;
+    color:#a897bc;
+    margin-top:4px;
+  }
+  .counter b{ color:var(--pink-deep); }
+
+  .signature-line{
+    margin-top:32px;
+    font-family:'Quicksand',sans-serif;
+    font-weight:600;
+    font-size:14px;
+    color:var(--lilac-deep);
+    letter-spacing:0.02em;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .petal{ animation:none; display:none; }
+    .note{ animation:none; }
+    .jar-btn:hover{ transform:none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="card">
+  <span class="eyebrow">Un momento solo para ti</span>
+  <h1>Sé que hoy ha sido difícil,<br>pero aquí estoy</h1>
+  <p class="msg">
+    No hace falta que finjas que estás bien mi vida. Solo respira un segundo conmigo.
+    Los días duros pasan, y mientras tanto, aquí tienes un frasquito lleno de
+    cositas lindas que quiero que sepas. Toca el frasco cada vez que quieras
+    un abracito. 💜
+  </p>
+
+  <div class="divider">✧ tu frasco de mensajitos ✧</div>
+
+  <div class="jar-wrap">
+    <button class="jar-btn" id="jarBtn" aria-label="Toca el frasco para sacar un mensajito">
+      <svg width="120" height="140" viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="jarGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#F7B8D2" stop-opacity="0.55"/>
+            <stop offset="100%" stop-color="#D9C2F0" stop-opacity="0.55"/>
+          </linearGradient>
+        </defs>
+        <!-- lid -->
+        <rect x="38" y="10" width="44" height="14" rx="5" fill="#B189D9"/>
+        <rect x="34" y="22" width="52" height="10" rx="4" fill="#C9A6E8"/>
+        <!-- jar body -->
+        <path d="M30 34 h60 a6 6 0 0 1 6 6 v70 a14 14 0 0 1 -14 14 h-44 a14 14 0 0 1 -14 -14 v-70 a6 6 0 0 1 6 -6 z"
+              fill="url(#jarGrad)" stroke="#EE8FB8" stroke-width="2.5"/>
+        <!-- little hearts floating inside -->
+        <text x="48" y="70" font-size="14" fill="#EE8FB8">♥</text>
+        <text x="65" y="90" font-size="11" fill="#B189D9">♥</text>
+        <text x="42" y="100" font-size="12" fill="#F7B8D2">✦</text>
+        <!-- shine -->
+        <path d="M38 42 q0 40 0 60" stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity="0.5"/>
+      </svg>
+    </button>
+    <span class="jar-hint" id="jarHint">Toca el frasco ✨</span>
+
+    <div class="note-stage">
+      <div class="placeholder" id="notePlaceholder">tu mensajito aparecerá aquí…</div>
+    </div>
+    <div class="counter" id="counter"></div>
+  </div>
+
+  <div class="signature-line">hecho con mucho cariño, para que sonrías un poquito mi amor 🌸</div>
+</div>
+
+<script>
+  const messages = [
+    "Eres mucho más fuerte de lo que este día te está haciendo sentir.",
+    "Está bien tener un mal día. Yo sigo aquí, pase lo que pase.",
+    "Me encanta tu forma de reír, incluso cuando intentas no hacerlo.",
+    "Eres de las personas más lindas que conozco, por dentro y por fuera.",
+    "No tienes que resolverlo todo hoy. Un paso a la vez, yo camino contigo.",
+    "Mereces tanta paz como la que tú le das a los demás.",
+    "Cada vez que pienso en ti se me dibuja una sonrisa sin querer.",
+    "Este mal momento no define tu día completo, ni mucho menos a ti.",
+    "Eres mi persona favorita en cualquier versión: feliz, cansada, o triste.",
+    "Respira. Yo te mando un abrazo fuerte desde aquí. 🤍",
+    "Admiro muchísimo lo valiente que eres, aunque no siempre lo notes.",
+    "Todo lo que sientes es válido, y no estás sola sintiéndolo.",
+    "Cuando esto pase, te voy a recordar lo increíble que eres.",
+    "Eres luz incluso en tus días grises, aunque tú no te lo creas."
+  ];
+
+  const jarBtn = document.getElementById('jarBtn');
+  const stage = document.getElementById('notePlaceholder');
+  const hint = document.getElementById('jarHint');
+  const counterEl = document.getElementById('counter');
+  let used = [];
+  let count = 0;
+
+  const noteStage = document.querySelector('.note-stage');
+
+  jarBtn.addEventListener('click', () => {
+    if (used.length === messages.length) used = [];
+    let idx;
+    do { idx = Math.floor(Math.random() * messages.length); } while (used.includes(idx));
+    used.push(idx);
+    count++;
+
+    // Rebuild the note element fresh each time so the pop-in animation replays
+    noteStage.innerHTML = `<div class="note">${messages[idx]}</div>`;
+
+    hint.textContent = "Toca de nuevo cuando quieras otro ✨";
+    counterEl.innerHTML = `has abierto <b>${count}</b> mensajito${count === 1 ? '' : 's'} 💌`;
+  });
+
+  // gentle floating petals
+  const emojis = ['🌸','💜','💗','✨'];
+  const container = document.body;
+  for (let i = 0; i < 16; i++) {
+    const p = document.createElement('div');
+    p.className = 'petal';
+    p.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+    p.style.left = Math.random() * 100 + 'vw';
+    p.style.setProperty('--drift', (Math.random() * 80 - 40) + 'px');
+    p.style.animationDuration = (10 + Math.random() * 10) + 's';
+    p.style.animationDelay = (Math.random() * 10) + 's';
+    p.style.fontSize = (16 + Math.random() * 14) + 'px';
+    container.appendChild(p);
+  }
+</script>
+
+</body>
+</html>
